@@ -1,0 +1,101 @@
+body {
+    background-color: #000814;
+    color: #f8f9fa;
+    overflow-x: hidden;
+}
+
+/* Hide scrollbar for slider but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Glassmorphism effects */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-nav {
+    background: rgba(0, 8, 20, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Ambient Glow */
+.ambient-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #3a0ca3;
+    filter: blur(150px);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* Interactive Image styling */
+.thumbnail-img.active {
+    border: 2px solid #ffc300;
+    opacity: 1;
+}
+
+/* Fade In Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Marquee Animation */
+.marquee-container {
+    animation: marquee-scroll 25s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-container {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-25%); }
+}
+
+/* Custom Cursor (Desktop Only) */
+@media (min-width: 768px) {
+    body, a, button, input, textarea {
+        cursor: none !important;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        background-color: transparent;
+        border: 2px solid #ffc300;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+    }
+
+    .custom-cursor.hover {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(255, 195, 0, 0.1);
+        border-color: rgba(255, 195, 0, 0.5);
+    }
+}

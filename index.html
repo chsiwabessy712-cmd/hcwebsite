@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mywatch.com - Watch Collection Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-dark">
+    <div id="custom-cursor" class="custom-cursor hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Left Side: Logo & Main Menu -->
+                <div class="flex items-center space-x-8">
+                    <a href="#" class="font-heading text-2xl font-bold text-light tracking-wider uppercase">
+                        My<span class="text-accent">Watch</span>.com
+                    </a>
+                    <div class="hidden md:flex space-x-6 text-sm font-medium tracking-wide">
+                        <a href="#home" class="hover:text-accent transition-colors">Home</a>
+                        <a href="#about" class="hover:text-accent transition-colors">About</a>
+                        <a href="#collection" class="hover:text-accent transition-colors">Collection</a>
+                        <a href="#shop" class="hover:text-accent transition-colors">Shop</a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Contact & Reviews -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium tracking-wide">
+                    <a href="#reviews" class="hover:text-accent transition-colors">Reviews</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-gradient-brand rounded-full hover:shadow-lg hover:shadow-grad1/50 transition-all duration-300">Contact Us</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-light hover:text-accent focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#home" class="block px-3 py-2 text-base font-medium hover:text-accent">Home</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium hover:text-accent">About</a>
+                <a href="#collection" class="block px-3 py-2 text-base font-medium hover:text-accent">Collection</a>
+                <a href="#shop" class="block px-3 py-2 text-base font-medium hover:text-accent">Shop</a>
+                <a href="#reviews" class="block px-3 py-2 text-base font-medium hover:text-accent">Reviews</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-accent">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <div class="ambient-glow top-20 left-10" data-parallax="0.2"></div>
+        <div class="ambient-glow bottom-10 right-10" style="background: #560bad;" data-parallax="-0.15"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="fade-in">
+                    <h2 class="text-accent text-sm md:text-base font-semibold tracking-widest uppercase mb-4">Welcome to MyWatch.com</h2>
+                    <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                        Get Your New<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-brand">Edition Watch</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg mb-8 max-w-lg font-light leading-relaxed">
+                        Futuristic, Modern, and Luxury. Discover a collection of watches designed for a variety of lifestyles and user needs, from young professionals to premium collectors.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#shop" class="px-8 py-4 bg-accent text-dark font-semibold rounded-full hover:bg-yellow-400 transition-colors text-center">Order Now</a>
+                        <a href="#collection" class="px-8 py-4 glass text-light font-semibold rounded-full hover:bg-white/10 transition-colors text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-play text-xs"></i> Gallery Show
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Image Display -->
+                <div class="relative fade-in flex gap-6 items-center justify-center lg:justify-end">
+                    <!-- Thumbnails -->
+                    <div class="flex flex-col gap-4">
+                        <button onclick="changeHeroImage(this, 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1000&auto=format&fit=crop')" class="thumbnail-btn w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden glass p-1">
+                            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=200&auto=format&fit=crop" class="thumbnail-img active w-full h-full object-cover rounded-lg opacity-100 transition-opacity" alt="Watch 1">
+                        </button>
+                        <button onclick="changeHeroImage(this, 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=1000&auto=format&fit=crop')" class="thumbnail-btn w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden glass p-1">
+                            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=200&auto=format&fit=crop" class="thumbnail-img w-full h-full object-cover rounded-lg opacity-60 hover:opacity-100 transition-opacity" alt="Watch 2">
+                        </button>
+                        <button onclick="changeHeroImage(this, 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=1000&auto=format&fit=crop')" class="thumbnail-btn w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden glass p-1">
+                            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=200&auto=format&fit=crop" class="thumbnail-img w-full h-full object-cover rounded-lg opacity-60 hover:opacity-100 transition-opacity" alt="Watch 3">
+                        </button>
+                    </div>
+                    
+                    <!-- Main Image -->
+                    <div class="relative w-64 h-80 md:w-80 md:h-[28rem] lg:w-96 lg:h-[32rem] rounded-2xl overflow-hidden shadow-2xl shadow-grad1/30">
+                        <img id="main-hero-img" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1000&auto=format&fit=crop" alt="Premium Watch" class="w-full h-full object-cover transition-opacity duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="border-y border-white/5 bg-white/5 py-8 overflow-hidden">
+        <div class="marquee-wrapper opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+            <div class="marquee-container flex text-xl md:text-2xl font-heading font-bold w-max">
+                <!-- Group 1 -->
+                <div class="marquee-content flex gap-16 items-center pr-16">
+                    <span>ROLEX</span>
+                    <span>OMEGA</span>
+                    <span>PATEK PHILIPPE</span>
+                    <span>CARTIER</span>
+                    <span>BREITLING</span>
+                    <span>TAG HEUER</span>
+                </div>
+                <!-- Group 2 -->
+                <div class="marquee-content flex gap-16 items-center pr-16" aria-hidden="true">
+                    <span>ROLEX</span>
+                    <span>OMEGA</span>
+                    <span>PATEK PHILIPPE</span>
+                    <span>CARTIER</span>
+                    <span>BREITLING</span>
+                    <span>TAG HEUER</span>
+                </div>
+                <!-- Group 3 -->
+                <div class="marquee-content flex gap-16 items-center pr-16" aria-hidden="true">
+                    <span>ROLEX</span>
+                    <span>OMEGA</span>
+                    <span>PATEK PHILIPPE</span>
+                    <span>CARTIER</span>
+                    <span>BREITLING</span>
+                    <span>TAG HEUER</span>
+                </div>
+                <!-- Group 4 -->
+                <div class="marquee-content flex gap-16 items-center pr-16" aria-hidden="true">
+                    <span>ROLEX</span>
+                    <span>OMEGA</span>
+                    <span>PATEK PHILIPPE</span>
+                    <span>CARTIER</span>
+                    <span>BREITLING</span>
+                    <span>TAG HEUER</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+            
+            <!-- Intro Story -->
+            <div class="text-center max-w-3xl mx-auto fade-in">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-6">A Timepiece for Every Identity</h2>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    We understand that everyone has different preferences. Whether you are a professional requiring a formal look, a young person prioritizing casual style, a businessperson seeking an exclusive impression, or a collector valuing rarity, we help you find a watch that suits your lifestyle.
+                </p>
+            </div>
+
+            <!-- Feature 1 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                <div class="rounded-2xl overflow-hidden h-80 lg:h-96">
+                    <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=1000&auto=format&fit=crop" alt="Crafted Watch" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div>
+                    <h3 class="font-heading text-3xl font-bold mb-4">We Crafted <br>Through Time</h3>
+                    <p class="text-gray-400 mb-6 font-light">Combining centuries of horological tradition with modern engineering. Our formal and luxury pieces are meticulously designed for the professional environment, providing an aura of confidence and success.</p>
+                    <a href="#" class="text-accent border-b border-accent pb-1 font-medium hover:text-white hover:border-white transition-colors">Read More</a>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                <div class="order-2 md:order-1">
+                    <h3 class="font-heading text-3xl font-bold mb-4">Top Tech Gear <br>For Your Lifestyle</h3>
+                    <p class="text-gray-400 mb-6 font-light">Embrace the casual style without compromising on quality. Perfect for young, dynamic individuals who need durability, distinct character, and seamless functionality for everyday wear.</p>
+                    <a href="#" class="text-accent border-b border-accent pb-1 font-medium hover:text-white hover:border-white transition-colors">Read More</a>
+                </div>
+                <div class="rounded-2xl overflow-hidden h-80 lg:h-96 order-1 md:order-2">
+                    <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?q=80&w=1000&auto=format&fit=crop" alt="Lifestyle Watch" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                <div class="rounded-2xl overflow-hidden h-80 lg:h-96">
+                    <img src="https://www.cortinawatch.com/wp-content/uploads/2025/02/Glashuette-Original_Cortina-Watch-Brand-Thumbnail-Image-2.webp" alt="Elegance Watch" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div>
+                    <h3 class="font-heading text-3xl font-bold mb-4">Feel the elegance <br>On Your Wrist</h3>
+                    <p class="text-gray-400 mb-6 font-light">For the true collector. We showcase exclusive collections that boast unmatched value, uniqueness, and intricate detailing. Discover limited editions that stand the test of time.</p>
+                    <a href="#" class="text-accent border-b border-accent pb-1 font-medium hover:text-white hover:border-white transition-colors">Read More</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="py-24 bg-gradient-to-b from-[#000814] via-[#050b14] to-[#000814] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4">Our Exclusive Collections</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Explore the best selections tailored for distinction. Each collection embodies specific advantages and exclusive character.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Col 1 -->
+                <div class="group relative rounded-2xl overflow-hidden h-[400px] fade-in">
+                    <img src="https://westernwatches.com/cdn/shop/collections/W8799GST010F.jpg?v=1740572595&width=1500" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Hottest Watch">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="font-heading text-2xl font-bold mb-2">The Hottest Watch</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0 max-h-0 group-hover:max-h-40 overflow-hidden mb-0 group-hover:mb-4">Modern, trend-setting designs for young people who prioritize casual yet bold styles.</p>
+                        <span class="text-accent text-sm font-semibold uppercase tracking-wider">Explore <i class="fas fa-arrow-right ml-2"></i></span>
+                    </div>
+                </div>
+                
+                <!-- Col 2 -->
+                <div class="group relative rounded-2xl overflow-hidden h-[400px] fade-in" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="World Luxury">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-grad1/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="font-heading text-2xl font-bold mb-2">World Luxury Style</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0 max-h-0 group-hover:max-h-40 overflow-hidden mb-0 group-hover:mb-4">The epitome of elegance. Crafted for business people and executives seeking an exclusive impression.</p>
+                        <span class="text-accent text-sm font-semibold uppercase tracking-wider">Explore <i class="fas fa-arrow-right ml-2"></i></span>
+                    </div>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="group relative rounded-2xl overflow-hidden h-[400px] fade-in" style="transition-delay: 200ms;">
+                    <img src="https://www.maximawatches.com/cdn/shop/files/69101CMGY.jpg?v=1739609099" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Branded Collection">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="font-heading text-2xl font-bold mb-2">Branded Collection</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0 max-h-0 group-hover:max-h-40 overflow-hidden mb-0 group-hover:mb-4">Rare, highly-valued timepieces perfectly suited for collectors looking for uniqueness and heritage.</p>
+                        <span class="text-accent text-sm font-semibold uppercase tracking-wider">Explore <i class="fas fa-arrow-right ml-2"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-24 relative overflow-hidden">
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 fade-in">
+                <div>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold mb-2">Shop By Collection</h2>
+                    <p class="text-accent font-semibold text-lg tracking-wide">Up to 20% Off Selected Items</p>
+                </div>
+                <div class="flex gap-4 mt-6 md:mt-0">
+                    <button id="slider-prev" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-gradient-brand transition-colors text-xl">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="slider-next" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-gradient-brand transition-colors text-xl">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Slider (Injected via JS) -->
+            <div class="relative fade-in">
+                <div id="product-slider" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 no-scrollbar scroll-smooth">
+                    <!-- Products will be generated here by Javascript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-[#050b14] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4">Testimonials</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Hear from our esteemed customers and collectors.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                <!-- Testimonial 1 -->
+                <div class="glass p-8 rounded-2xl hover:border-grad1 transition-colors">
+                    <div class="text-accent mb-4 text-xl">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Exceptional Quality</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">"As a professional, I needed a watch that commands respect in the boardroom. MyWatch delivered a luxury piece that exceeds all my formal styling needs."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-grad1 flex items-center justify-center font-bold">JD</div>
+                        <div>
+                            <p class="font-semibold text-sm">James D.</p>
+                            <p class="text-xs text-gray-500">Business Executive</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass p-8 rounded-2xl hover:border-grad1 transition-colors">
+                    <div class="text-accent mb-4 text-xl">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Perfect Casual Wear</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">"I love the casual collection. It’s modern, durable, and fits my everyday lifestyle perfectly while still looking incredibly stylish."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-grad2 flex items-center justify-center font-bold">MK</div>
+                        <div>
+                            <p class="font-semibold text-sm">Michael K.</p>
+                            <p class="text-xs text-gray-500">Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass p-8 rounded-2xl hover:border-grad1 transition-colors">
+                    <div class="text-accent mb-4 text-xl">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Collector's Dream</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">"Finding rare editions can be difficult, but MyWatch has an outstanding exclusive collection. The uniqueness of the product I bought is unmatched."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-accent text-dark flex items-center justify-center font-bold">SR</div>
+                        <div>
+                            <p class="font-semibold text-sm">Sarah R.</p>
+                            <p class="text-xs text-gray-500">Watch Collector</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Testimonial 4 -->
+                 <div class="glass p-8 rounded-2xl hover:border-grad1 transition-colors">
+                    <div class="text-accent mb-4 text-xl">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Smooth Experience</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">"The website made it incredibly easy to navigate and find exactly what I was looking for. Highly recommend to anyone in the market for a luxury watch."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 flex items-center justify-center font-bold">AL</div>
+                        <div>
+                            <p class="font-semibold text-sm">Alex L.</p>
+                            <p class="text-xs text-gray-500">Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Testimonial 5 -->
+                 <div class="glass p-8 rounded-2xl hover:border-grad1 transition-colors hidden md:block">
+                    <div class="text-accent mb-4 text-xl">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Great Customer Service</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">"Had a question about one of the professional models and the team was quick to respond and very helpful. Will buy again."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-grad1 flex items-center justify-center font-bold">DT</div>
+                        <div>
+                            <p class="font-semibold text-sm">David T.</p>
+                            <p class="text-xs text-gray-500">Finance Analyst</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Testimonial 6 -->
+                 <div class="glass p-8 rounded-2xl hover:border-grad1 transition-colors hidden lg:block">
+                    <div class="text-accent mb-4 text-xl">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Stunning Design</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">"The modern luxury aesthetic of their watches is perfectly aligned with my personal brand. I receive compliments daily."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-grad2 flex items-center justify-center font-bold">EW</div>
+                        <div>
+                            <p class="font-semibold text-sm">Emma W.</p>
+                            <p class="text-xs text-gray-500">Fashion Editor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 fade-in">
+                
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="font-heading text-4xl font-bold mb-4">Get In Touch</h2>
+                    <p class="text-gray-400 mb-8">Have questions about a specific collection or looking for a store? Send us a message.</p>
+                    
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">First Name</label>
+                                <input type="text" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Last Name</label>
+                                <input type="text" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+                            <input type="email" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                            <textarea rows="4" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-brand hover:shadow-lg hover:shadow-grad1/50 text-white font-semibold py-4 rounded-lg transition-all duration-300">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Location & Socials -->
+                <div class="space-y-8">
+                    <!-- Google Maps Placeholder -->
+                    <div class="w-full h-64 rounded-2xl overflow-hidden glass relative">
+                        <!-- Standard embedded map styling (using a stylistic map image for luxury feel or an actual iframe) -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126907.08585641773!2d106.71967657906977!3d-6.284000300000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14d30079f01%3A0x2e74f2341fff266d!2sJakarta%2C%20Indonesia!5e0!3m2!1sen!2sus!4v1655225091461!5m2!1sen!2sus" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(80%) contrast(120%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="absolute inset-0 pointer-events-none border border-white/10 rounded-2xl"></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-8 justify-between">
+                        <div>
+                            <h4 class="font-bold text-xl mb-4">Visit Our Store</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                123 Luxury Avenue,<br>
+                                Horology District, Suite 400<br>
+                                Jakarta, Indonesia 10110
+                            </p>
+                            <p class="text-accent mt-4 font-semibold">+62 812 3456 7890</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-4">Follow Us</h4>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gradient-brand hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gradient-brand hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gradient-brand hover:text-white transition-all"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gradient-brand hover:text-white transition-all"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-16 pb-8 bg-[#02050a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-2">
+                    <a href="#" class="font-heading text-3xl font-bold text-light tracking-wider uppercase mb-6 inline-block">
+                        My<span class="text-accent">Watch</span>.com
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-sm mb-6">Discover watches designed for various lifestyles, from young professionals to premium collectors. Find your identity on your wrist.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4 text-white">Discover our app</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">Mobile app iOS</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Mobile app Android</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4 text-white">Community</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">Live Events</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Video Hub</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Forums</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4 text-white">Company</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">The Partners</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">History</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 MyWatch.com. Designed by Christian Siwabessy.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
